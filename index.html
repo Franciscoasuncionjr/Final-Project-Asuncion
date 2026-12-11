@@ -3,9 +3,192 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>App Name</title>
+    <title>Campus Food Guide | Find Your Next Meal</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    
+
+<header class="site-header">
+    <a class="brand" href="index.html">
+        <span class="brand-mark">🍽</span>
+        <span>Campus<span class="brand-accent">Bites</span></span>
+    </a>
+
+    <nav class="main-nav">
+        <a class="active" href="index.html">Home</a>
+        <a href="app.html">Explore Food</a>
+        <a href="app.html#favorites">Favorites</a>
+    </nav>
+
+    <div class="header-actions">
+        <button class="icon-button" id="themeToggle">☾</button>
+        <a class="button button-small" href="app.html">
+            Explore Meals →
+        </a>
+        <button class="menu-toggle" id="menuToggle">☰</button>
+    </div>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="hero-copy">
+            <div class="eyebrow">
+                <span class="eyebrow-dot"></span>
+                YOUR CAMPUS FOOD COMPANION
+            </div>
+
+            <h1>
+                Good food.<br>
+                <span>Student-friendly</span> prices.
+            </h1>
+
+            <p class="hero-description">
+                Discover food stalls, cafeterias, and affordable meals
+                around campus. Find something delicious without going
+                over your budget.
+            </p>
+
+            <div class="hero-actions">
+                <a class="button" href="app.html">
+                    Find Food Near Campus →
+                </a>
+                <a class="text-link" href="#how-it-works">
+                    How it works ↓
+                </a>
+            </div>
+
+            <div class="hero-note">
+                <span class="avatar-stack">
+                    <i>🍜</i>
+                    <i>🍱</i>
+                    <i>🥤</i>
+                </span>
+                <span>More choices for your everyday campus breaks</span>
+            </div>
+        </div>
+
+        <div class="hero-art">
+            <div class="hero-image-main">
+                <img
+                    src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1100&q=85"
+                    alt="Healthy meal bowl">
+            </div>
+
+            <div class="floating-card floating-price">
+                <span class="floating-icon">₱</span>
+                <span>
+                    <strong>Budget-friendly</strong>
+                    <small>Meals for every allowance</small>
+                </span>
+            </div>
+
+            <div class="floating-card floating-open">
+                <span class="open-dot"></span>
+                <span>
+                    <strong>Find what's available</strong>
+                    <small>Menus and store hours</small>
+                </span>
+            </div>
+
+            <div class="hero-sticker">
+                YOUR NEXT<br>MEAL IS HERE!
+            </div>
+        </div>
+    </section>
+
+    <section class="quick-benefits">
+        <div>
+            <span class="benefit-icon">⌕</span>
+            <span>
+                <strong>Search with ease</strong>
+                <small>Find meals and food stalls</small>
+            </span>
+        </div>
+
+        <div>
+            <span class="benefit-icon">₱</span>
+            <span>
+                <strong>Know the price</strong>
+                <small>Choose within your budget</small>
+            </span>
+        </div>
+
+        <div>
+            <span class="benefit-icon">♡</span>
+            <span>
+                <strong>Save your picks</strong>
+                <small>Keep favorites in one place</small>
+            </span>
+        </div>
+    </section>
+
+    <section class="section popular-section" id="how-it-works">
+        <div class="section-heading">
+            <div>
+                <div class="eyebrow">A LITTLE SOMETHING FOR EVERYONE</div>
+                <h2>Popular food picks</h2>
+                <p>Get inspired by some student favorites.</p>
+            </div>
+
+            <a class="text-link" href="app.html">
+                See all food options →
+            </a>
+        </div>
+
+        <div class="preview-grid">
+            <article class="preview-card">
+                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=80" alt="Pizza">
+                <div>
+                    <span class="food-tag">Snack</span>
+                    <h3>Cheesy Pizza Slice</h3>
+                    <p>From ₱45</p>
+                </div>
+            </article>
+
+            <article class="preview-card">
+                <img src="https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?auto=format&fit=crop&w=700&q=80" alt="Rice meal">
+                <div>
+                    <span class="food-tag">Rice meal</span>
+                    <h3>Chicken Rice Meal</h3>
+                    <p>From ₱65</p>
+                </div>
+            </article>
+
+            <article class="preview-card">
+                <img src="https://images.unsplash.com/photo-1559847844-5315695dadae?auto=format&fit=crop&w=700&q=80" alt="Noodles">
+                <div>
+                    <span class="food-tag">Noodles</span>
+                    <h3>Warm Noodle Bowl</h3>
+                    <p>From ₱40</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section class="cta-band">
+        <div>
+            <div class="eyebrow light-eyebrow">HUNGRY BETWEEN CLASSES?</div>
+            <h2>
+                Your next affordable meal is just a few clicks away.
+            </h2>
+        </div>
+
+        <a class="button button-light" href="app.html">
+            Browse Food Options →
+        </a>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <a class="brand" href="index.html">
+        <span class="brand-mark">🍽</span>
+        <span>Campus<span class="brand-accent">Bites</span></span>
+    </a>
+
+    <p>Helping students find good food within their budget.</p>
+    <span>© 2026 Campus Food Guide · Student Project</span>
+</footer>
+
+<script src="script.js"></script>
 </body>
 </html>

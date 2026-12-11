@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Food | Campus Food Guide</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+    <a class="brand" href="index.html">
+        <span class="brand-mark">🍽</span>
+        <span>Campus<span class="brand-accent">Bites</span></span>
+    </a>
+
+    <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a class="active" href="app.html">Explore Food</a>
+        <a href="#favorites" id="favoritesNav">
+            Favorites <span class="nav-count" id="navFavoriteCount">0</span>
+        </a>
+    </nav>
+
+    <div class="header-actions">
+        <button class="icon-button" id="themeToggle">☾</button>
+        <a class="button button-small" href="index.html">Back Home</a>
+        <button class="menu-toggle" id="menuToggle">☰</button>
+    </div>
+</header>
+
+<main class="app-main">
+
+    <section class="app-intro">
+        <div>
+            <div class="eyebrow">
+                <span class="eyebrow-dot"></span>
+                THE CAMPUS FOOD DIRECTORY
+            </div>
+
+            <h1>Find something <span>delicious.</span></h1>
+
+            <p>
+                Explore meals and food spots, compare prices,
+                and save your favorites.
+            </p>
+        </div>
+
+        <div class="intro-badge">
+            <span>🥢</span>
+            <span>
+                <strong>Made for students</strong>
+                <small>Good choices, friendly prices</small>
+            </span>
+        </div>
+    </section>
+
+    <section class="directory-section" id="explore">
+
+        <div class="directory-top">
+            <div>
+                <h2>Explore Food Options</h2>
+                <p>Find your next meal around campus.</p>
+            </div>
+
+            <div class="result-total" id="resultCount">
+                0 food options
+            </div>
+        </div>
+
+        <div class="filter-panel">
+
+            <label class="search-box">
+                <span>⌕</span>
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search food or food stall..."
+                    autocomplete="off">
+                <kbd>Ctrl K</kbd>
+            </label>
+
+            <label class="filter-control">
+                <span>Category</span>
+                <select id="categoryFilter">
+                    <option value="all">All categories</option>
+                    <option value="Rice meals">Rice meals</option>
+                    <option value="Snacks">Snacks</option>
+                    <option value="Noodles">Noodles</option>
+                    <option value="Drinks">Drinks</option>
+                    <option value="Desserts">Desserts</option>
+                </select>
+            </label>
+
+            <label class="filter-control">
+                <span>Price Range</span>
+                <select id="priceFilter">
+                    <option value="all">Any price</option>
+                    <option value="0-50">Under ₱50</option>
+                    <option value="50-80">₱50 – ₱80</option>
+                    <option value="80-120">₱80 – ₱120</option>
+                    <option value="120-999">Over ₱120</option>
+                </select>
+            </label>
+
+            <button class="clear-button" id="clearFilters">
+                Clear Filters
+            </button>
+        </div>
+
+        <div class="category-chips" id="categoryChips">
+            <button class="chip active" data-category="all">All Food</button>
+            <button class="chip" data-category="Rice meals">Rice Meals</button>
+            <button class="chip" data-category="Snacks">Snacks</button>
+            <button class="chip" data-category="Noodles">Noodles</button>
+            <button class="chip" data-category="Drinks">Drinks</button>
+            <button class="chip" data-category="Desserts">Desserts</button>
+        </div>
+
+        <div class="food-grid" id="foodGrid" aria-live="polite"></div>
+
+        <div class="empty-state hidden" id="emptyState">
+            <div class="empty-illustration">🥺</div>
+            <h3>No matching food options found.</h3>
+            <p>
+                Try another keyword or adjust your filters
+                to see more choices.
+            </p>
+            <button class="button button-outline" id="emptyClear">
+                Clear Filters
+            </button>
+        </div>
+
+    </section>
+
+    <section class="favorites-section" id="favorites">
+
+        <div class="section-heading">
+            <div>
+                <div class="eyebrow">SAVED JUST FOR YOU</div>
+                <h2>Your Favorites <span class="favorite-heading-icon">♡</span></h2>
+                <p>Your go-to food options, all in one place.</p>
+            </div>
+
+            <span class="favorite-total" id="favoriteTotal">0 saved</span>
+        </div>
+
+        <div class="favorites-grid" id="favoritesGrid"></div>
+
+        <div class="favorites-empty" id="favoritesEmpty">
+            <span>♡</span>
+            <strong>No favorites added yet.</strong>
+            <small>Tap the heart on a food card to save it here.</small>
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <a class="brand" href="index.html">
+        <span class="brand-mark">🍽</span>
+        <span>Campus<span class="brand-accent">Bites</span></span>
+    </a>
+
+    <p>Helping students find good food within their budget.</p>
+    <span>© 2026 Campus Food Guide · Student Project</span>
+</footer>
+
+<!-- FOOD DETAILS MODAL -->
+
+<div class="modal-backdrop hidden" id="foodModal"
+     role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+
+    <div class="food-modal">
+
+        <button class="modal-close" id="modalClose"
+                aria-label="Close details">×</button>
+
+        <div class="modal-image-wrap">
+            <img id="modalImage" src="" alt="">
+            <span class="modal-category" id="modalCategory"></span>
+        </div>
+
+        <div class="modal-content">
+
+            <div class="modal-kicker">FOOD DETAILS</div>
+
+            <h2 id="modalTitle"></h2>
+
+            <p class="modal-description" id="modalDescription"></p>
+
+            <div class="modal-price-row">
+                <span>Starting Price</span>
+                <strong id="modalPrice"></strong>
+            </div>
+
+            <div class="modal-info-grid">
+                <div>
+                    <span>📍</span>
+                    <p>
+                        <small>Food Spot</small>
+                        <strong id="modalStall"></strong>
+                    </p>
+                </div>
+
+                <div>
+                    <span>◷</span>
+                    <p>
+                        <small>Operating Hours</small>
+                        <strong id="modalHours"></strong>
+                    </p>
+                </div>
+            </div>
+
+            <div class="modal-menu">
+                <h3>Available Menu</h3>
+                <p id="modalMenu"></p>
+            </div>
+
+            <button class="button modal-favorite" id="modalFavorite">
+                ♡ Add to Favorites
+            </button>
+
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
