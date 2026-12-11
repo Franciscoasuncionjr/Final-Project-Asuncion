@@ -43,4 +43,4 @@ Help students easily discover and compare affordable food options around their c
 This is a front-end-only project using sample food data. It does not include a backend, database, online ordering, or payment processing.
 
 ## Live Link
-To be added after GitHub Pages deployment.
+https://franciscoasuncionjr.github.io/Final-Project-Asuncion/
